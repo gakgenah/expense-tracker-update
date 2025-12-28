@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1>💰 Expense Tracker</h1>
+
+  <!-- CLIENT -->
+  <div class="card">
+    <h3>Client Information</h3>
+    <input id="clientName" placeholder="Client Name">
+    <textarea id="clientAddress" placeholder="Client Address"></textarea>
+  </div>
+
+  <!-- FORM -->
+  <div class="card">
+    <h3>Tambah / Edit Pengeluaran</h3>
+    <form id="expenseForm">
+      <input type="date" id="date" required>
+      <input type="text" id="title" placeholder="Deskripsi" required>
+      <input type="number" id="amount" placeholder="Nominal (Rp)" required>
+
+      <div class="actions">
+        <button type="submit">Simpan</button>
+        <button type="button" id="cancelEdit" class="secondary hidden">Batal Edit</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- LIST -->
+  <div class="card">
+    <h3>Daftar Pengeluaran</h3>
+    <ul id="expenseList"></ul>
+    <h3 class="total">Total: <span id="total">Rp 0</span></h3>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <button id="downloadInvoice" class="download-btn" type="button">
+    ⬇ Download Invoice
+  </button>
+</div>
+
+<!-- UNDO -->
+<div id="undoBox">
+  Data dihapus
+  <button id="undoBtn">Undo</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
